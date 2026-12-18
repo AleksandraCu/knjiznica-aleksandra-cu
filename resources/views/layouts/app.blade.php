@@ -128,6 +128,71 @@
         .search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
         .search-controls input[type="search"] { padding-inline-start: .7rem; background-image: none; }
         .clear-search { display: inline-block; margin-top: .5rem; font: .9rem var(--sans); }
+        .slips {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+            gap: 1.1rem;
+            margin: 0;
+            padding: 0;
+        }
+        .slip, .empty-slip {
+            position: relative;
+            min-width: 0;
+            border: 1px solid #c6b591;
+            border-top: 3px double #a68169;
+            border-radius: .18rem;
+            background: linear-gradient(145deg, #fffdf5, #f8eed5);
+            box-shadow: 1px 3px 4px #62462020;
+        }
+        .slip {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            padding: 1.3rem 1rem .7rem;
+            list-style: none;
+        }
+        .slip::before, .empty-slip::before {
+            content: "";
+            position: absolute;
+            top: .4rem;
+            left: calc(50% - .18rem);
+            width: .36rem;
+            height: .36rem;
+            border: 1px solid #b6a37f;
+            border-radius: 50%;
+            background: #e8dcc2;
+        }
+        .slip-title { margin: 0; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.18; }
+        .slip-title a { text-decoration-thickness: 1px; }
+        .slip-author { margin: .4rem 0 1.1rem; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+        .slip-author a { color: inherit; }
+        .slip-facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45rem 1rem;
+            margin: auto 0 0;
+            padding: .65rem 0;
+            border-block: 1px solid #d5c7ac;
+        }
+        .slip-facts div { min-width: 0; }
+        .slip-facts dd { margin: .15rem 0 0; line-height: 1.2; }
+        .slip-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .25rem .8rem;
+            margin-top: .45rem;
+            font: .86rem/1.4 var(--sans);
+        }
+        .slip-actions a { display: inline-block; padding-block: .4rem; }
+        .loan-status { display: inline-flex; align-items: baseline; gap: .35rem; color: var(--muted); }
+        .loan-status::before { content: ""; flex: 0 0 .45rem; height: .45rem; border: 1px solid currentColor; border-radius: 50%; }
+        .loan-status.available { color: #43593a; }
+        .loan-status.available::before { background: currentColor; }
+        .empty-slip { margin: 0; padding: 1.8rem 1.1rem 1.55rem; text-align: center; }
+        .empty-slip h2 { margin: 0 0 .7rem; }
+        .imprint { margin-top: 1.2rem; color: #eee1cb; text-align: center; font: .84rem var(--serif); }
         .pagination { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .55rem 1.3rem; margin-top: 1.15rem; }
         .pagination span { color: var(--muted); font: .86rem var(--sans); }
         .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .85rem 1rem; margin: 0; }
@@ -198,5 +263,6 @@
             </main>
         </div>
     </div>
+    <footer class="imprint">Knjižnica · {{ now()->year }}</footer>
 </body>
 </html>
